@@ -1,0 +1,88 @@
+@model ReporteViewModel
+@{
+    ViewData["Title"] = "Reportes e Indicadores";
+    decimal maxPart = Model.ParticipantesPorCampania.Any() ? Model.ParticipantesPorCampania.Max(x => x.Cantidad) : 1;
+    decimal maxKgC = Model.RaeePorCampania.Any() ? Model.RaeePorCampania.Max(x => x.Kg) : 1;
+    decimal maxKgT = Model.RaeePorTipo.Any() ? Model.RaeePorTipo.Max(x => x.Kg) : 1;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0"><i class="bi bi-bar-chart-line me-2 text-success"></i>Reportes e Indicadores de Impacto</h1>
+    <button class="btn btn-outline-secondary btn-sm" onclick="window.print()"><i class="bi bi-printer me-1"></i>Imprimir</button>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="card kpi-card shadow-sm"><div class="card-body text-center">
+        <div class="h3 fw-bold mb-0 text-success">@Model.TotalCampanias</div><div class="small text-muted">Campañas</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card kpi-card shadow-sm"><div class="card-body text-center">
+        <div class="h3 fw-bold mb-0 text-success">@Model.TotalParticipantes</div><div class="small text-muted">Participantes</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card kpi-card shadow-sm"><div class="card-body text-center">
+        <div class="h3 fw-bold mb-0 text-success">@Model.TotalMateriales</div><div class="small text-muted">Materiales publicados</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card kpi-card shadow-sm"><div class="card-body text-center">
+        <div class="h3 fw-bold mb-0 text-success">@Model.TotalKgRecolectados.ToString("N2")</div><div class="small text-muted">Kg RAEE recolectados</div></div></div></div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100"><div class="card-body text-center">
+            <i class="bi bi-mortarboard fs-2 text-primary"></i>
+            <div class="h4 fw-bold mb-0">@Model.TotalEstudiantes</div><div class="small text-muted">Estudiantes</div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100"><div class="card-body text-center">
+            <i class="bi bi-person-badge fs-2 text-success"></i>
+            <div class="h4 fw-bold mb-0">@Model.TotalDocentes</div><div class="small text-muted">Docentes</div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100"><div class="card-body text-center">
+            <i class="bi bi-people fs-2 text-secondary"></i>
+            <div class="h4 fw-bold mb-0">@Model.TotalCiudadanos</div><div class="small text-muted">Ciudadanos beneficiarios</div>
+        </div></div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100"><div class="card-body">
+            <h2 class="h6 fw-bold mb-3"><i class="bi bi-people me-1 text-success"></i>Participantes por campaña</h2>
+            @if (!Model.ParticipantesPorCampania.Any()) { <p class="text-muted small">Sin datos.</p> }
+            @foreach (var x in Model.ParticipantesPorCampania)
+            {
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between small"><span>@x.Campania</span><span class="fw-semibold">@x.Cantidad</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:@((x.Cantidad / maxPart) * 100)%"></div></div>
+                </div>
+            }
+        </div></div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100"><div class="card-body">
+            <h2 class="h6 fw-bold mb-3"><i class="bi bi-box-seam me-1 text-success"></i>Kg de RAEE por campaña</h2>
+            @if (!Model.RaeePorCampania.Any()) { <p class="text-muted small">Sin datos.</p> }
+            @foreach (var x in Model.RaeePorCampania)
+            {
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between small"><span>@x.Campania</span><span class="fw-semibold">@x.Kg.ToString("N2") kg</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:@((x.Kg / maxKgC) * 100)%"></div></div>
+                </div>
+            }
+        </div></div>
+    </div>
+    <div class="col-12">
+        <div class="card shadow-sm"><div class="card-body">
+            <h2 class="h6 fw-bold mb-3"><i class="bi bi-pie-chart me-1 text-success"></i>Kg de RAEE por tipo de residuo</h2>
+            <div class="row">
+            @foreach (var x in Model.RaeePorTipo)
+            {
+                <div class="col-md-6 mb-2">
+                    <div class="d-flex justify-content-between small"><span>@x.Tipo</span><span class="fw-semibold">@x.Kg.ToString("N2") kg</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:@((x.Kg / maxKgT) * 100)%"></div></div>
+                </div>
+            }
+            @if (!Model.RaeePorTipo.Any()) { <p class="text-muted small">Sin datos.</p> }
+            </div>
+        </div></div>
+    </div>
+</div>

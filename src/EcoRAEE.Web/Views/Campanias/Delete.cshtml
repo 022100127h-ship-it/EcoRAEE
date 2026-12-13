@@ -1,0 +1,18 @@
+@model Campania
+@{ ViewData["Title"] = "Eliminar campaña"; }
+
+<h1 class="h4 mb-3 text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Eliminar campaña</h1>
+
+<div class="card shadow-sm border-danger"><div class="card-body">
+    <p>¿Está seguro de eliminar la campaña <strong>@Model.Nombre</strong>? Se eliminarán también sus participantes y recolecciones asociadas.</p>
+    <dl class="row mb-3">
+        <dt class="col-sm-3">Fecha</dt><dd class="col-sm-9">@Model.Fecha.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-3">Lugar</dt><dd class="col-sm-9">@Model.Lugar</dd>
+        <dt class="col-sm-3">Responsable</dt><dd class="col-sm-9">@Model.Responsable</dd>
+    </dl>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i>Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div></div>

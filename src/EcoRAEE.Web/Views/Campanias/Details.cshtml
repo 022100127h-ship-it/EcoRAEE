@@ -1,0 +1,39 @@
+@model Campania
+@{ ViewData["Title"] = "Detalle de campaña"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0"><i class="bi bi-megaphone me-2 text-success"></i>@Model.Nombre</h1>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil me-1"></i>Editar</a>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Volver</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-5">
+        <div class="card shadow-sm h-100"><div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-5">Fecha</dt><dd class="col-7">@Model.Fecha.ToString("dd/MM/yyyy")</dd>
+                <dt class="col-5">Lugar</dt><dd class="col-7">@Model.Lugar</dd>
+                <dt class="col-5">Responsable</dt><dd class="col-7">@Model.Responsable</dd>
+                <dt class="col-5">Descripción</dt><dd class="col-7">@(string.IsNullOrWhiteSpace(Model.Descripcion) ? "—" : Model.Descripcion)</dd>
+            </dl>
+        </div></div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card shadow-sm mb-3"><div class="card-body">
+            <h2 class="h6 fw-bold"><i class="bi bi-people me-1 text-success"></i>Participantes (@Model.Participantes.Count)</h2>
+            <ul class="mb-0 small">
+            @foreach (var p in Model.Participantes) { <li>@p.NombreCompleto — <span class="text-muted">@p.Tipo.DisplayName()</span></li> }
+            @if (!Model.Participantes.Any()) { <li class="text-muted">Sin participantes.</li> }
+            </ul>
+        </div></div>
+        <div class="card shadow-sm"><div class="card-body">
+            <h2 class="h6 fw-bold"><i class="bi bi-box-seam me-1 text-success"></i>RAEE recolectados: @Model.Recolecciones.Sum(r => r.CantidadKg).ToString("N2") kg</h2>
+            <ul class="mb-0 small">
+            @foreach (var r in Model.Recolecciones) { <li>@r.Tipo.DisplayName() — <span class="text-muted">@r.CantidadKg.ToString("N2") kg</span></li> }
+            @if (!Model.Recolecciones.Any()) { <li class="text-muted">Sin recolecciones.</li> }
+            </ul>
+        </div></div>
+    </div>
+</div>

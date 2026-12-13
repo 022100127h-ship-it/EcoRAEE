@@ -1,0 +1,46 @@
+@model Participante
+@{ ViewData["Title"] = "Editar participante"; }
+
+<h1 class="h4 mb-3"><i class="bi bi-pencil-square me-2 text-success"></i>Editar participante</h1>
+
+<div class="card shadow-sm"><div class="card-body">
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row g-3">
+        <div class="col-md-8">
+            <label asp-for="NombreCompleto" class="form-label"></label>
+            <input asp-for="NombreCompleto" class="form-control" />
+            <span asp-validation-for="NombreCompleto" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Tipo" class="form-label"></label>
+            <select asp-for="Tipo" asp-items="Html.GetEnumSelectList<TipoParticipante>()" class="form-select"></select>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="CampaniaId" class="form-label">Campaña</label>
+            <select asp-for="CampaniaId" asp-items="ViewBag.Campanias" class="form-select"><option value="">— Seleccione —</option></select>
+            <span asp-validation-for="CampaniaId" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Documento" class="form-label"></label>
+            <input asp-for="Documento" class="form-control" />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Correo" class="form-label"></label>
+            <input asp-for="Correo" class="form-control" />
+            <span asp-validation-for="Correo" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Telefono" class="form-label"></label>
+            <input asp-for="Telefono" class="form-control" />
+        </div>
+    </div>
+    <div class="mt-4">
+        <button type="submit" class="btn btn-eco"><i class="bi bi-save me-1"></i>Actualizar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
+</div></div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

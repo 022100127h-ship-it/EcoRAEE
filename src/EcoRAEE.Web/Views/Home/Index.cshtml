@@ -1,0 +1,74 @@
+﻿@model ReporteViewModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="eco-hero p-4 p-md-5 mb-4 shadow-sm">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h1 class="fw-bold mb-2"><i class="bi bi-recycle me-2"></i>EcoRAEE UAC</h1>
+            <p class="lead mb-1">Gestión y sensibilización del manejo de Residuos de Aparatos Eléctricos y Electrónicos (RAEE).</p>
+            <p class="mb-0 opacity-75">Responsabilidad Social Universitaria — Universidad Andina del Cusco · Escuela Profesional de Ingeniería de Sistemas.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+            <a asp-controller="Campanias" asp-action="Create" class="btn btn-light fw-semibold"><i class="bi bi-plus-circle me-1"></i>Nueva campaña</a>
+        </div>
+    </div>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card kpi-card shadow-sm h-100"><div class="card-body d-flex align-items-center gap-3">
+            <div class="kpi-icon"><i class="bi bi-megaphone"></i></div>
+            <div><div class="h3 mb-0 fw-bold">@Model.TotalCampanias</div><div class="text-muted small">Campañas</div></div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card kpi-card shadow-sm h-100"><div class="card-body d-flex align-items-center gap-3">
+            <div class="kpi-icon"><i class="bi bi-people"></i></div>
+            <div><div class="h3 mb-0 fw-bold">@Model.TotalParticipantes</div><div class="text-muted small">Participantes</div></div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card kpi-card shadow-sm h-100"><div class="card-body d-flex align-items-center gap-3">
+            <div class="kpi-icon"><i class="bi bi-journal-richtext"></i></div>
+            <div><div class="h3 mb-0 fw-bold">@Model.TotalMateriales</div><div class="text-muted small">Materiales</div></div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card kpi-card shadow-sm h-100"><div class="card-body d-flex align-items-center gap-3">
+            <div class="kpi-icon"><i class="bi bi-box-seam"></i></div>
+            <div><div class="h3 mb-0 fw-bold">@Model.TotalKgRecolectados.ToString("N2")</div><div class="text-muted small">Kg RAEE recolectados</div></div>
+        </div></div>
+    </div>
+</div>
+
+<h2 class="h5 text-muted mb-3">Módulos del sistema</h2>
+<div class="row g-3">
+    @{
+        var modulos = new[]
+        {
+            ("Campañas Ambientales", "Registre campañas: nombre, fecha, lugar, responsable y descripción.", "bi-megaphone", "Campanias"),
+            ("Participantes", "Estudiantes, docentes responsables y ciudadanos beneficiarios.", "bi-people", "Participantes"),
+            ("Material Educativo", "Infografías, videos, documentos PDF y noticias ambientales.", "bi-journal-richtext", "Materiales"),
+            ("Recolección RAEE", "Tipo de residuo, cantidad recolectada, lugar y fecha.", "bi-box-seam", "Recolecciones"),
+            ("Reportes e Indicadores", "Participación, RAEE recolectados e impacto social para la RSU.", "bi-bar-chart-line", "Reportes"),
+        };
+    }
+    @foreach (var (titulo, desc, icon, controller) in modulos)
+    {
+        <div class="col-md-6 col-lg-4">
+            <a asp-controller="@controller" asp-action="Index" class="text-decoration-none text-dark">
+                <div class="card module-card shadow-sm p-3 h-100">
+                    <div class="d-flex align-items-start gap-3">
+                        <i class="bi @icon fs-2"></i>
+                        <div>
+                            <h3 class="h6 fw-bold mb-1">@titulo</h3>
+                            <p class="small text-muted mb-0">@desc</p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+</div>

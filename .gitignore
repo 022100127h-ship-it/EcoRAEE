@@ -1,0 +1,23 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userprefs
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+
+## Archivos de configuración con secretos locales
+appsettings.*.local.json
+secrets.json
+
+## Logs
+*.log

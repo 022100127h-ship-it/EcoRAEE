@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EcoRAEE.Web/EcoRAEE.Web.csproj" />
+  </Folder>
+</Solution>

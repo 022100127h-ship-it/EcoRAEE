@@ -1,0 +1,58 @@
+:root {
+    --eco-green: #1b7f4d;
+    --eco-green-dark: #135c38;
+    --eco-green-light: #e8f5ee;
+    --eco-accent: #2eb872;
+}
+
+html { font-size: 15px; }
+
+body { font-family: 'Segoe UI', system-ui, sans-serif; }
+
+.eco-navbar {
+    background: linear-gradient(90deg, var(--eco-green-dark), var(--eco-green));
+}
+
+.eco-footer {
+    background: var(--eco-green-dark);
+}
+
+.navbar-brand small { font-weight: 400; }
+
+/* Hero del dashboard */
+.eco-hero {
+    background: linear-gradient(120deg, var(--eco-green), var(--eco-accent));
+    color: #fff;
+    border-radius: 1rem;
+}
+
+/* Tarjetas KPI */
+.kpi-card {
+    border: none;
+    border-radius: .9rem;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .5rem 1.25rem rgba(0,0,0,.12) !important;
+}
+.kpi-icon {
+    width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: .75rem;
+    font-size: 1.5rem;
+    background: var(--eco-green-light);
+    color: var(--eco-green-dark);
+}
+
+.module-card { border-radius: .9rem; border: 1px solid #e6e6e6; transition: box-shadow .15s ease; height: 100%; }
+.module-card:hover { box-shadow: 0 .5rem 1.25rem rgba(0,0,0,.1); }
+.module-card .bi { color: var(--eco-green); }
+
+.table thead th { background: var(--eco-green-light); color: var(--eco-green-dark); }
+
+.bar-track { background: #eef2f0; border-radius: .5rem; height: 1.25rem; overflow: hidden; }
+.bar-fill { background: var(--eco-accent); height: 100%; }
+
+a.btn-eco, .btn-eco { background: var(--eco-green); border-color: var(--eco-green); color: #fff; }
+a.btn-eco:hover, .btn-eco:hover { background: var(--eco-green-dark); border-color: var(--eco-green-dark); color: #fff; }
